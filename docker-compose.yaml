@@ -1,0 +1,20 @@
+services:
+  collections-service:
+    image: ${IMAGE_URI}
+    container_name: users-service
+    ports:
+      - "80:8080"
+    entrypoint: [ "env-aws-params" ]
+    command:
+      - "-p"
+      - "/users-service/dev"
+      - "--aws-region"
+      - "eu-north-1"
+      - "--"
+      - "java"
+      - "-jar"
+      - "/app.jar"
+    environment:
+      USERS_DATASOURCE_URL: ${USERS_DATASOURCE_URL}
+      USERS_DATASOURCE_USERNAME: ${USERS_DATASOURCE_USERNAME}
+      USERS_DATASOURCE_PASSWORD: ${USERS_DATASOURCE_PASSWORD}
