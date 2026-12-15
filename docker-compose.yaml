@@ -1,10 +1,15 @@
 services:
-  collections-service:
+  users-service:
     image: ${IMAGE_URI}
     container_name: users-service
-    ports:
-      - "80:8080"
     entrypoint: [ "env-aws-params" ]
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.users-service.entrypoints=web
+      - traefik.http.routers.users-service.rule=PathPrefix(`/users-service`)
+      - traefik.http.routers.users-service.middlewares=users-strip
+      - traefik.http.middlewares.users-strip.stripprefix.prefixes=/users-service
+      - traefik.http.services.users-service.loadbalancer.server.port=8080
     command:
       - "-p"
       - "/users-service/dev"
