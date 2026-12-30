@@ -16,3 +16,9 @@ spring:
     hibernate:
       ddl-auto: update
     show-sql: true
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://auth.lingoloot.com/realms/lingoloot/
+          jwk-set-uri: http://auth.lingoloot.com/realms/lingoloot/protocol/openid-connect/certs
