@@ -1,9 +1,0 @@
-services:
-  users-service:
-    image: !reset null
-    build: .
-    environment:
-      AWS_REGION: eu-north-1
-      AWS_PROFILE: default
-    volumes:
-      - ~/.aws:/root/.aws:ro
