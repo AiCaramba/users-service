@@ -1,6 +1,6 @@
 services:
   users-service:
-    image: ${IMAGE_URI}
+    image: ${ECR_REGISTRY}/development:users-latest
     container_name: users-service
     entrypoint: [ "env-aws-params" ]
     labels:
