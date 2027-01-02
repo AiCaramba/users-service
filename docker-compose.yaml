@@ -1,6 +1,6 @@
 services:
   collections-service:
-    image: ${IMAGE_URI}
+    image: ${ECR_REGISTRY}/development:users-latest
     container_name: users-service
     ports:
       - "80:8080"
